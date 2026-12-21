@@ -1,0 +1,16 @@
+{
+  "name": "Bea Fitness & Yoga",
+  "short_name": "Bea Yoga",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#f9f8f4",
+  "theme_color": "#006666",
+  "description": "Szombati jógaórák Újpalotán – bérletvásárlás és pénteki emlékeztetők.",
+  "icons": [
+    {
+      "src": "https://myshoptet.com",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

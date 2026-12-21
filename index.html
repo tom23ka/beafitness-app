@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Bea Fitness & Yoga</title>
+  <meta name="theme-color" content="#006666">
+  <link rel="manifest" href="/manifest.json">
+  <link rel="apple-touch-icon" href="https://myshoptet.com">
+  
+  <!-- OneSignal Értesítések -->
+  <script src="https://onesignal.com" defer></script>
+  <script>
+    window.OneSignalDeferred = window.OneSignalDeferred || [];
+    OneSignalDeferred.push(async function(OneSignal) {
+      await OneSignal.init({
+        appId: "ff3ddc96-61ae-4919-badc-f10f47884daa",
+        notifyButton: { enable: false },
+        allowLocalhostAsSecureOrigin: true
+      });
+      updateNotifStatus();
+    });
+
+    function updateNotifStatus() {
+      const btn = document.getElementById('notifBtn');
+      const statusText = document.getElementById('notifStatus');
+      if (Notification.permission === 'granted') {
+        btn.innerText = 'BEKAPCSOLVA ✓';
+        btn.style.background = '#006666';
+        btn.style.color = '#ffffff';
+        statusText.innerText = 'Péntekenként emlékeztetőt kapsz a szombati óráról.';
+      }
+    }
+
+    async function subscribeNotifications() {
+      if (window.OneSignalDeferred) {
+        OneSignalDeferred.push(async function(OneSignal) {
+          await OneSignal.Notifications.requestPermission();
+          updateNotifStatus();
+        });
+      }
+    }
+  </script>
+
+  <style>
+    :root {
+      --teal: #006666;
+      --teal-light: #e6f2f2;
+      --cream: #f9f8f4;
+      --text: #1f2933;
+      --muted: #616e7c;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; }
+    body { background-color: var(--cream); color: var(--text); padding-bottom: 85px; }
+    header { background: var(--teal); color: white; padding: 20px; text-align: center; border-bottom-left-radius: 20px; border-bottom-right-radius: 20px; box-shadow: 0 4px 12px rgba(0,102,102,0.15); }
+    header h1 { font-size: 1.3rem; font-weight: 700; letter-spacing: 0.3px; }
+    header p { font-size: 0.85rem; opacity: 0.9; margin-top: 4px; }
+    .container { max-width: 480px; margin: 0 auto; padding: 16px; }
+    .card { background: white; border-radius: 16px; padding: 18px; margin-bottom: 16px; box-shadow: 0 2px 8px rgba(0,0,0,0.05); border: 1px solid #eef0f2; }
+    .next-class { border-left: 5px solid var(--teal); display: flex; justify-content: space-between; align-items: center; }
+    .next-class h2 { font-size: 1rem; color: var(--teal); margin-bottom: 4px; }
+    .next-class p { font-size: 0.85rem; color: var(--muted); line-height: 1.4; }
+    .notif-card { background: var(--teal-light); display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    .notif-card h3 { font-size: 0.95rem; color: var(--teal); margin-bottom: 3px; }
+    .notif-card p { font-size: 0.8rem; color: var(--text); }
+    .btn-notif { background: white; color: var(--teal); border: 1.5px solid var(--teal); padding: 8px 14px; border-radius: 20px; font-weight: 600; font-size: 0.8rem; cursor: pointer; white-space: nowrap; }
+    .section-title { font-size: 1.1rem; font-weight: 700; margin: 20px 0 12px; color: var(--text); }
+    .ticket-card { position: relative; transition: transform 0.15s; }
+    .ticket-header { display: flex; justify-content: space-between; align-items: flex-start; margin-bottom: 8px; }
+    .ticket-title { font-size: 1.05rem; font-weight: 700; }
+    .ticket-price { font-size: 1.15rem; font-weight: 800; color: var(--teal); text-align: right; }
+    .ticket-old-price { font-size: 0.8rem; color: var(--muted); text-decoration: line-through; display: block; font-weight: 400; }
+    .ticket-desc { font-size: 0.85rem; color: var(--muted); margin-bottom: 14px; line-height: 1.45; }
+    .btn-buy { width: 100%; background: var(--teal); color: white; border: none; padding: 13px; border-radius: 12px; font-size: 0.95rem; font-weight: 600; cursor: pointer; display: flex; justify-content: center; align-items: center; gap: 8px; }
+    .btn-buy:active { opacity: 0.85; transform: scale(0.99); }
+    .info-box { font-size: 0.82rem; color: var(--muted); text-align: center; line-height: 1.5; margin-top: 10px; }
+    /* Átirányító ablak */
+    #redirectModal { display: none; position: fixed; inset: 0; background: rgba(249,248,244,0.96); z-index: 999; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 24px; }
+    .spinner { width: 44px; height: 44px; border: 4px solid var(--teal-light); border-top: 4px solid var(--teal); border-radius: 50%; animation: spin 0.9s linear infinite; margin-bottom: 16px; }
+    @keyframes spin { 100% { transform: rotate(360deg); } }
+    /* Alsó menü */
+    nav { position: fixed; bottom: 0; left: 0; right: 0; background: white; border-top: 1px solid #e4e7eb; display: flex; justify-content: space-around; padding: 10px 0; }
+    nav a { text-decoration: none; color: var(--muted); font-size: 0.75rem; display: flex; flex-direction: column; align-items: center; gap: 4px; font-weight: 500; }
+    nav a.active { color: var(--teal); font-weight: 700; }
+  </style>
+</head>
+<body>
+
+<header>
+  <h1>Bea Fitness & Yoga</h1>
+  <p>Jóga Újpalotán • Szombat 10:30 – 12:00</p>
+</header>
+
+<div class="container">
+  <!-- Következő óra kártya -->
+  <div class="card next-class">
+    <div>
+      <h2>Következő jógaóra</h2>
+      <p><strong>Szombat 10:30 – 12:00</strong> (90 perc)<br>Újpalota Fitnesz Centrum (XV. Nyírpalota út 2-4.)<br>Előzetes bejelentkezés nem szükséges!</p>
+    </div>
+  </div>
+
+  <!-- Pénteki értesítés kártya -->
+  <div class="card notif-card">
+    <div>
+      <h3>Pénteki emlékeztető</h3>
+      <p id="notifStatus">Kapcsold be, hogy ne felejtsd el a szombati órát!</p>
+    </div>
+    <button id="notifBtn" class="btn-notif" onclick="subscribeNotifications()">Bekapcsolom</button>
+  </div>
+
+  <div class="section-title">Válassz belépőt vagy bérletet</div>
+
+  <!-- 1X Napijegy -->
+  <div class="card ticket-card">
+    <div class="ticket-header">
+      <div class="ticket-title">Jóga napijegy (1X alkalom)</div>
+      <div class="ticket-price">4 000 Ft</div>
+    </div>
+    <div class="ticket-desc">Egyszeri részvétel a 90 perces szombati jógaórán. A vásárlástól számított 60 napig érvényes.</div>
+    <button class="btn-buy" onclick="buyTicket('Jóga napijegy 1X', '1XA', 'https://www.beafitness.shop/joga_1x/')">Megveszem →</button>
+  </div>
+
+  <!-- 4X Bérlet -->
+  <div class="card ticket-card">
+    <div class="ticket-header">
+      <div class="ticket-title">Jóga bérlet (4X alkalom)</div>
+      <div class="ticket-price"><span class="ticket-old-price">16 000 Ft</span>15 200 Ft</div>
+    </div>
+    <div class="ticket-desc">4 alkalmas bérlet (60 napig érvényes). Egyszerre többen is használhatjátok, a belépőt az órán kapod meg.</div>
+    <button class="btn-buy" onclick="buyTicket('Jóga bérlet 4X', '4XA', 'https://www.beafitness.shop/joga_4x/')">Megveszem →</button>
+  </div>
+
+  <!-- 8X Bérlet -->
+  <div class="card ticket-card">
+    <div class="ticket-header">
+      <div class="ticket-title">Jóga bérlet (8X alkalom)</div>
+      <div class="ticket-price"><span class="ticket-old-price">32 000 Ft</span>28 800 Ft</div>
+    </div>
+    <div class="ticket-desc">8 alkalmas bérlet (120 napig érvényes). Egyszerre többen is használhatjátok, a belépőt az órán kapod meg.</div>
+    <button class="btn-buy" onclick="buyTicket('Jóga bérlet 8X', '8XA', 'https://www.beafitness.shop/joga_8x/')">Megveszem →</button>
+  </div>
+
+  <div class="info-box">
+    Fizetés kizárólag banki átutalással.<br>A vásárlás a hivatalos Bea Fitness & Yoga pénztárban történik.
+  </div>
+</div>
+
+<!-- Átirányító visszajelzés -->
+<div id="redirectModal">
+  <div class="spinner"></div>
+  <h2 id="modalTitle" style="color: #006666; margin-bottom: 8px;">Jegy kiválasztva!</h2>
+  <p style="color: #616e7c; font-size: 0.9rem;">Átirányítás a biztonságos pénztárba...</p>
+</div>
+
+<!-- Alsó navigáció -->
+<nav>
+  <a href="#" class="active"><span>🧘‍♀️</span>Jegyek</a>
+  <a href="https://beafitness.shop"><span>🛒</span>Kosár</a>
+  <a href="https://beafitness.shop"><span>👤</span>Fiókom</a>
+  <a href="https://www.beafitness.shop"><span>🌐</span>Weboldal</a>
+</nav>
+
+<script>
+  function buyTicket(name, code, fallbackUrl) {
+    document.getElementById('modalTitle').innerText = name + ' kiválasztva!';
+    document.getElementById('redirectModal').style.display = 'flex';
+    // Közvetlen Shoptet kosárba helyezés termékkód alapján, majd pénztár megnyitása
+    const cartAddUrl = 'https://beafitness.shop' + encodeURIComponent(code) + '&amount=1&redirectToCart=1';
+    setTimeout(() => {
+      window.location.href = cartAddUrl;
+    }, 600);
+  }
+</script>
+
+</body>
+</html>
